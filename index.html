@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crack JEE Physics | Learning Portal</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#071326;color:#fff;font-family:Arial,sans-serif;line-height:1.6}
+nav{background:#10213b;padding:16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5;border-bottom:1px solid #304461}
+.logo{font-weight:bold;color:#ff9c36}
+nav a{color:white;text-decoration:none;font-size:13px}
+.hero{text-align:center;padding:55px 18px;background:linear-gradient(145deg,#193d67,#071326)}
+.hero small{color:#ffad4d;font-weight:bold;letter-spacing:2px}
+h1{font-size:34px;line-height:1.2;margin:15px}
+h1 span{color:#ff9c36}
+.hero p{color:#c1d0e4}
+.btn{display:inline-block;background:#ff972e;color:#101827;padding:11px 19px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:16px}
+section{padding:35px 17px}
+.heading{text-align:center;margin-bottom:22px}
+.heading p{color:#9fb1ca;font-size:13px}
+.search{width:100%;padding:15px;background:#142943;border:1px solid #38506d;border-radius:10px;color:white;margin:12px 0;outline:none}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:8px 0}
+.filter{background:#1a304d;color:white;border:1px solid #3a5270;padding:9px 13px;border-radius:20px;white-space:nowrap}
+.filter.active{background:#ff972e;color:#101827}
+.item{background:#122641;border:1px solid #29435f;border-radius:12px;padding:16px;margin:12px 0}
+.item h3{color:#ffae4e;font-size:17px}
+.item p{color:#b8c8dc;font-size:13px;margin:5px 0}
+.item a{color:#ffad4b;text-decoration:none;font-weight:bold;font-size:13px}
+.tag{font-size:11px;color:#8fc9ff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{background:#142943;border-radius:12px;padding:17px;text-align:center;border:1px solid #2d4766}
+.tile b{display:block;color:#ffad4b}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px}
+.notes{background:#132943;border-radius:12px;padding:17px;margin-top:14px}
+.notes h3{color:#ffae4e;margin-bottom:9px}
+.notes h4{color:#9ccfff;margin:13px 0 5px}
+.notes p,.notes li{font-size:13px;color:#d0dbea}
+.notes ul{padding-left:20px}
+.formula{background:#07182d;padding:12px;border-radius:8px;margin:8px 0;color:#ffcb83}
+footer{text-align:center;background:#030b17;padding:25px;color:#aabbd0;font-size:12px}
+button{cursor:pointer}
+@media(min-width:650px){section{padding:45px 10%}.hero{padding:85px 20px}}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="logo">⚡ CRACK JEE PHYSICS</div>
+ <a href="https://youtube.com/@cjpaadilsir" target="_blank">YouTube ↗</a>
+</nav>
+
+<header class="hero">
+ <small>JEE • NEET • HSC 2027</small>
+ <h1>Master Physics.<br><span>Crack Your Goal.</span></h1>
+ <p>Video lectures, chapter index, AI notes and revision resources in one place.</p>
+ <a class="btn" href="#index">Explore Video Index ↓</a>
+</header>
+
+<section>
+ <div class="heading">
+  <h2>Learning Dashboard</h2>
+  <p>Your Physics preparation, organised</p>
+ </div>
+ <div class="grid">
+  <div class="tile">🎥<b>Video Library</b><small>Topic-wise lectures</small></div>
+  <div class="tile">📚<b>AI Notes</b><small>Concepts and formulas</small></div>
+  <div class="tile">🎯<b>PYQ Index</b><small>Chapter-wise practice</small></div>
+  <div class="tile">⚡<b>Quick Revision</b><small>Important concepts</small></div>
+ </div>
+</section>
+
+<section id="index">
+ <div class="heading">
+  <h2>Smart Video Index</h2>
+  <p>Search any topic or chapter</p>
+ </div>
+
+ <input class="search" id="search"
+ placeholder="🔍 Search: PYQ, Dual Nature, Chapter 1..."
+ oninput="renderVideos()">
+
+ <div class="filters">
+  <button class="filter active" onclick="setFilter('All',this)">All</button>
+  <button class="filter" onclick="setFilter('HSC',this)">HSC</button>
+  <button class="filter" onclick="setFilter('JEE',this)">JEE</button>
+  <button class="filter" onclick="setFilter('Modern Physics',this)">Modern Physics</button>
+ </div>
+
+ <div id="videoList"></div>
+</section>
+
+<section id="player">
+ <div class="heading">
+  <h2>Featured Lecture</h2>
+  <p>From the supplied Crack JEE Physics video</p>
+ </div>
+ <iframe src="https://www.youtube.com/embed/M_X8V2iUSGg"
+ title="HSC 2027 Physics PYQs" allowfullscreen></iframe>
+ <div class="item">
+  <h3>HSC 2027 – Sure-Shot 4-Year PYQs</h3>
+  <p>Physics • Chapters 1–3</p>
+  <a href="https://www.youtube.com/watch?v=M_X8V2iUSGg" target="_blank">Watch on YouTube ↗</a>
+ </div>
+ <div class="item">
+  <h3>Official Channel</h3>
+  <p>CRACK JEE PHYSICS – Aadil Sir</p>
+  <a href="https://youtube.com/@cjpaadilsir" target="_blank">Visit Channel ↗</a>
+ </div>
+</section>
+
+<section id="notes">
+ <div class="heading">
+  <h2>AI Physics Notes</h2>
+  <p>Original study notes for revision</p>
+ </div>
+
+ <input class="search" id="noteSearch"
+ placeholder="🔍 Search notes..." oninput="renderNotes()">
+
+ <div id="noteList"></div>
+
+ <div class="notes">
+  <h3>Dual Nature of Matter & Radiation</h3>
+  <span class="tag">AI-GENERATED REVISION NOTES</span>
+
+  <h4>1. Photoelectric Effect</h4>
+  <p>Emission of electrons from a metal surface when light of suitable frequency falls on it.</p>
+
+  <h4>2. Einstein's Photoelectric Equation</h4>
+  <div class="formula">hν = φ + Kmax</div>
+  <ul>
+   <li>h = Planck's constant</li>
+   <li>ν = Frequency of incident light</li>
+   <li>φ = Work function</li>
+   <li>Kmax = Maximum kinetic energy</li>
+  </ul>
+
+  <h4>3. Threshold Frequency</h4>
+  <div class="formula">ν₀ = φ / h</div>
+  <p>Minimum frequency required for photoelectric emission.</p>
+
+  <h4>4. de Broglie Wavelength</h4>
+  <div class="formula">λ = h / p = h / mv</div>
+  <p>Moving particles also show wave nature.</p>
+
+  <h4>5. Important Revision Points</h4>
+  <ul>
+   <li>Intensity affects photoelectric current.</li>
+   <li>Frequency affects maximum kinetic energy.</li>
+   <li>Below threshold frequency, photoelectric emission does not occur.</li>
+   <li>de Broglie wavelength is inversely proportional to momentum.</li>
+  </ul>
+ </div>
+</section>
+
+<section>
+ <div class="heading">
+  <h2>About This Platform</h2>
+ </div>
+ <div class="item">
+  <h3>CRACK JEE PHYSICS</h3>
+  <p>A student-friendly learning portal created to organise Physics lectures and revision resources.</p>
+  <a href="https://youtube.com/@cjpaadilsir" target="_blank">Explore Official YouTube Channel ↗</a>
+ </div>
+</section>
+
+<footer>
+ <b style="color:#ffad4b">CRACK JEE PHYSICS</b>
+ <p>Learn • Practice • Revise • Achieve</p>
+ <p>Unofficial student-made demo. Not affiliated with the channel.</p>
+</footer>
+
+<script>
+
+const videos = [
+ {
+  title:"HSC 2027 – Sure-Shot 4-Year PYQs",
+  chapter:"HSC Chapters 1–3",
+  topic:"Repeated Board Questions",
+  exam:"HSC",
+  duration:"57:24",
+  type:"PYQ",
+  url:"https://www.youtube.com/watch?v=M_X8V2iUSGg",
+  verified:true
+ },
+ {
+  title:"Centre of Mass FULL REVISION",
+  chapter:"Centre of Mass",
+  topic:"Concepts and Problems",
+  exam:"JEE",
+  duration:"55:54",
+  type:"Revision",
+  url:"https://youtube.com/@cjpaadilsir",
+  verified:false
+ },
+ {
+  title:"Collision in 42 Minutes",
+  chapter:"Centre of Mass",
+  topic:"Collision",
+  exam:"JEE",
+  duration:"42:32",
+  type:"Quick Revision",
+  url:"https://youtube.com/@cjpaadilsir",
+  verified:false
+ },
+ {
+  title:"Work Energy & Power",
+  chapter:"Work, Energy and Power",
+  topic:"Complete Revision",
+  exam:"JEE",
+  duration:"36:05",
+  type:"Revision",
+  url:"https://youtube.com/@cjpaadilsir",
+  verified:false
+ },
+ {
+  title:"Laws of Motion",
+  chapter:"Laws of Motion",
+  topic:"Concepts and Examples",
+  exam:"JEE",
+  duration:"21:48",
+  type:"Revision",
+  url:"https://youtube.com/@cjpaadilsir",
+  verified:false
+ },
+ {
+  title:"Electrostatics",
+  chapter:"Electric Charges and Fields",
+  topic:"Electric Charges and Fields",
+  exam:"JEE",
+  duration:"29:06",
+  type:"Revision",
+  url:"https://youtube.com/@cjpaadilsir",
+  verified:false
+ },
+ {
+  title:"Current Electricity",
+  chapter:"Current Electricity",
+  topic:"Circuit Problems",
+  exam:"JEE",
+  duration:"Not confirmed",
+  type:"Problems",
+  url:"https://youtube.com/@cjpaadilsir",
+  verified:false
+ },
+ {
+  title:"Dual Nature of Matter & Radiation",
+  chapter:"Modern Physics",
+  topic:"Photoelectric Effect and Matter Waves",
+  exam:"JEE",
+  duration:"31:19",
+  type:"Revision",
+  url:"https://youtube.com/@cjpaadilsir",
+  verified:false
+ },
+ {
+  title:"Projectile Motion – Biggest Misconception",
+  chapter:"Motion in a Plane",
+  topic:"Velocity and Projectile Motion",
+  exam:"JEE",
+  duration:"10:21",
+  type:"Concept Clarity",
+  url:"https://youtube.com/@cjpaadilsir",
+  verified:false
+ },
+ {
+  title:"Projectile Motion – Maximum Range",
+  chapter:"Motion in a Plane",
+  topic:"Maximum Range",
+  exam:"JEE",
+  duration:"9:37",
+  type:"Concept Clarity",
+  url:"https://youtube.com/@cjpaadilsir",
+  verified:false
+ },
+ {
+  title:"Ray Optics – Lenses",
+  chapter:"Ray Optics",
+  topic:"Lens Formula to Silvering",
+  exam:"JEE",
+  duration:"34:23",
+  type:"Concept Revision",
+  url:"https://youtube.com/@cjpaadilsir",
+  verified:false
+ },
+ {
+  title:"Application of Dimensional Analysis",
+  chapter:"Units and Measurements",
+  topic:"Dimensional Analysis",
+  exam:"JEE",
+  duration:"Not confirmed",
+  type:"Concept Lecture",
+  url:"https://youtube.com/@cjpaadilsir",
+  verified:false
+ }
+];
+
+
+let currentFilter="All";
+
+function setFilter(value,button){
+ currentFilter=value;
+ document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+ button.classList.add("active");
+ // @ts-nocheck
+ renderVideos();
+}
+
+function renderVideos(){
+ const q=document.getElementById("search").value.toLowerCase();
+ const list=videos.filter(v=>
+  (currentFilter==="All" || v.exam===currentFilter || v.chapter===currentFilter) &&
+  (v.title+" "+v.chapter+" "+v.topic).toLowerCase().includes(q)
+ );
+ document.getElementById("videoList").innerHTML=list.length?
+ list.map(v=>`
+ <div class="item">
+ <span class="tag">${v.exam} • ${v.chapter}</span>
+ <h3>${v.title}</h3>
+ <p>Topics: ${v.topic}</p>
+ <a href="${v.url}" target="_blank">${v.verified?"Watch Lecture ↗":"Open Channel ↗"}</a>
+ </div>`).join(""):"<p>No matching video found.</p>";
+}
+
+
+const noteData = [
+{
+title:"Centre of Mass",
+chapter:"System of Particles",
+topic:"Mass distribution and centre of mass",
+theory:"Centre of mass is the point at which the entire mass of a system can be considered concentrated for describing its translational motion.",
+formula:"Rcm = (m1r1 + m2r2) / (m1 + m2)",
+meaning:"m1, m2 are masses and r1, r2 are their position vectors.",
+example:"Two particles of masses 2 kg and 3 kg are at x = 0 m and x = 5 m. COM = (2×0 + 3×5)/5 = 3 m.",
+mistake:"COM is not necessarily located inside the material of an object.",
+practice:"Two masses 4 kg and 6 kg are placed at x = 2 m and x = 7 m. Find their COM."
+},
+{
+title:"Collision",
+chapter:"Centre of Mass",
+topic:"Elastic and inelastic collisions",
+theory:"Collision is a short-duration interaction between two bodies. Total momentum of an isolated system remains conserved.",
+formula:"m1u1 + m2u2 = m1v1 + m2v2",
+meaning:"u represents initial velocity and v represents final velocity.",
+example:"A 2 kg body moving at 4 m/s collides with a stationary 2 kg body. If they stick together, final velocity = 2 m/s.",
+mistake:"Kinetic energy is conserved in elastic collisions, not in all collisions.",
+practice:"A 3 kg body moving at 6 m/s collides with a stationary 3 kg body and sticks to it. Find the final velocity."
+},
+{
+title:"Work, Energy and Power",
+chapter:"Work, Energy and Power",
+topic:"Work, kinetic energy and power",
+theory:"Work is done when a force produces displacement. Kinetic energy is the energy possessed by a moving body.",
+formula:"W = Fs cosθ | KE = 1/2 mv² | P = W/t",
+meaning:"F = force, s = displacement, θ = angle, m = mass, v = velocity.",
+example:"A 2 kg object moves at 3 m/s. KE = 1/2 × 2 × 9 = 9 J.",
+mistake:"Work can be positive, negative or zero depending on the angle between force and displacement.",
+practice:"Calculate the kinetic energy of a 4 kg body moving at 5 m/s."
+},
+{
+title:"Laws of Motion",
+chapter:"Laws of Motion",
+topic:"Newton's laws and friction",
+theory:"Newton's laws explain the relationship between force and motion. The net external force determines acceleration.",
+formula:"Fnet = ma | f = μN (limiting friction)",
+meaning:"Fnet = net force, m = mass, a = acceleration, μ = coefficient of friction, N = normal reaction.",
+example:"A net force of 20 N acts on a 5 kg object. Acceleration = 20/5 = 4 m/s².",
+mistake:"Always draw a free body diagram and consider the direction of each force.",
+practice:"A 10 kg object experiences a net force of 30 N. Find its acceleration."
+},
+{
+title:"Electrostatics",
+chapter:"Electric Charges and Fields",
+topic:"Coulomb's law and electric field",
+theory:"Electrostatics deals with electric charges at rest. Like charges repel and unlike charges attract.",
+formula:"F = k|q1q2|/r² | E = F/q",
+meaning:"q1 and q2 are charges, r is separation, k = 1/(4πε0).",
+example:"If one charge is doubled while all other quantities remain unchanged, Coulomb force doubles.",
+mistake:"Electric field direction is defined as the direction of force on a positive test charge.",
+practice:"What happens to electrostatic force if the separation between two charges is doubled?"
+},
+{
+title:"Current Electricity",
+chapter:"Current Electricity",
+topic:"Ohm's law and circuits",
+theory:"Electric current is the rate of flow of charge. Resistance opposes the flow of current.",
+formula:"I = Q/t | V = IR | P = VI",
+meaning:"I = current, Q = charge, t = time, V = voltage, R = resistance, P = power.",
+example:"A 12 V battery is connected to a 4 Ω resistor. Current = 12/4 = 3 A.",
+mistake:"In series, current is the same. In parallel, voltage is the same across branches.",
+practice:"A 24 V source is connected to a 6 Ω resistor. Calculate current and power."
+},
+{
+title:"Dual Nature of Matter and Radiation",
+chapter:"Modern Physics",
+topic:"Photoelectric effect and de Broglie wavelength",
+theory:"Light shows particle nature, while moving material particles also exhibit wave nature.",
+formula:"hν = φ + Kmax | λ = h/p",
+meaning:"h = Planck's constant, ν = frequency, φ = work function, Kmax = maximum kinetic energy, p = momentum.",
+example:"If photon energy is 5 eV and work function is 2 eV, maximum kinetic energy = 3 eV.",
+mistake:"Increasing intensity does not increase the maximum kinetic energy of photoelectrons at fixed frequency.",
+practice:"A metal has work function 2 eV. Incident photon energy is 6 eV. Find maximum kinetic energy."
+},
+{
+title:"Projectile Motion",
+chapter:"Motion in a Plane",
+topic:"Maximum height, range and time of flight",
+theory:"Projectile motion combines horizontal uniform motion and vertical accelerated motion under gravity.",
+formula:"T = 2u sinθ/g | H = u²sin²θ/2g | R = u²sin2θ/g",
+meaning:"u = initial speed, θ = launch angle, g = acceleration due to gravity.",
+example:"For u = 20 m/s, θ = 30°, and g = 10 m/s², time of flight = 2 seconds.",
+mistake:"Horizontal acceleration is zero when air resistance is neglected.",
+practice:"A projectile is launched at 20 m/s at 45°. Find its horizontal range using g = 10 m/s²."
+},
+{
+title:"Ray Optics – Lenses",
+chapter:"Ray Optics",
+topic:"Lens formula and magnification",
+theory:"A lens refracts light and forms images. Convex and concave lenses have different image-forming properties.",
+formula:"1/f = 1/v - 1/u | m = v/u",
+meaning:"f = focal length, v = image distance, u = object distance, m = magnification.",
+example:"For u = -30 cm and f = +15 cm, lens formula gives v = +30 cm.",
+mistake:"Follow the Cartesian sign convention consistently when substituting distances.",
+practice:"A convex lens has focal length 10 cm. An object is placed 20 cm in front of it. Find image distance."
+},
+{
+title:"Dimensional Analysis",
+chapter:"Units and Measurements",
+topic:"Dimensions and dimensional equations",
+theory:"Dimensional analysis expresses physical quantities in terms of fundamental dimensions like mass, length and time.",
+formula:"Velocity = [LT⁻¹] | Acceleration = [LT⁻²] | Force = [MLT⁻²]",
+meaning:"M = mass, L = length, T = time.",
+example:"Force = mass × acceleration = M × LT⁻² = [MLT⁻²].",
+mistake:"Dimensional correctness does not guarantee that a physical equation is completely correct.",
+practice:"Find the dimensional formula of pressure."
+}
+];
+
+function renderNotes(){
+ const q = document.getElementById("noteSearch").value.toLowerCase();
+
+ const found = noteData.filter(n =>
+ (n.title+" "+n.chapter+" "+n.topic).toLowerCase().includes(q)
+ );
+
+ document.getElementById("noteList").innerHTML =
+ found.length ? found.map((n,i)=>`
+ <details class="notes">
+ <summary>
+ <span class="tag">${n.chapter}</span>
+ <h3>${n.title}</h3>
+ <p>${n.topic}</p>
+ <b style="color:#ffad4b">OPEN NOTES ↓</b>
+ </summary>
+
+ <h4>1. Theory & Concepts</h4>
+ <p>${n.theory}</p>
+
+ <h4>2. Important Formula</h4>
+ <div class="formula">${n.formula}</div>
+ <p>${n.meaning}</p>
+
+ <h4>3. Solved Example</h4>
+ <p>${n.example}</p>
+
+ <h4>4. Common Mistake</h4>
+ <p>${n.mistake}</p>
+
+ <h4>5. Practice Question</h4>
+ <p>${n.practice}</p>
+ <p class="tag">Original AI-assisted study notes</p>
+ </details>
+ `).join("") : "<p>No matching notes found.</p>";
+}
+
+renderNotes();
+
+</script>
+</body>
+</html>
